@@ -44,6 +44,10 @@
             background: var(--dark-bg);
         }
 
+        body.menu-open {
+            overflow: hidden;
+        }
+
         @keyframes float {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(20px); }
@@ -280,6 +284,7 @@
             z-index: 2;
             text-align: center;
             max-width: 800px;
+            margin: 0 auto;
             animation: fadeInUp 0.8s ease-out;
         }
 
@@ -668,15 +673,62 @@
         /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
             .navbar-container {
-                padding: 0 20px;
+                padding: 0 16px;
+                height: 70px;
             }
 
             .navbar-menu {
+                display: none;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                flex-direction: column;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(12px);
+                padding: 20px;
+                gap: 0;
+                z-index: 98;
+                overflow-y: auto;
+            }
+
+            body[data-theme="dark"] .navbar-menu {
+                background: rgba(15, 23, 36, 0.98);
+            }
+
+            .navbar-menu.open {
+                display: flex !important;
+            }
+
+            .navbar-menu .nav-link {
+                padding: 16px 12px;
+                border-bottom: 1px solid var(--border-color);
+                display: block;
+                color: var(--text-primary);
+            }
+
+            .navbar-menu .nav-link::after {
                 display: none;
             }
 
             .hamburger {
                 display: flex;
+                gap: 5px;
+                flex-direction: column;
+                background: transparent;
+                border: 0;
+                cursor: pointer;
+                padding: 8px;
+                order: 3;
+            }
+
+            .hamburger span {
+                width: 26px;
+                height: 3px;
+                background: var(--primary);
+                border-radius: 2px;
+                transition: all 0.3s ease;
             }
 
             .hero-premium {
@@ -696,11 +748,21 @@
             .contact-section {
                 grid-template-columns: 1fr;
                 gap: 40px;
-                padding: 60px 24px;
+                padding: 60px 16px;
+                max-width: 100%;
+                margin: 0;
+            }
+
+            .contact-info {
+                max-width: 100%;
             }
 
             .contact-info h2 {
                 font-size: 2rem;
+            }
+
+            .contact-form {
+                max-width: 100%;
             }
 
             .form-row {
@@ -708,41 +770,61 @@
             }
 
             .faq-section {
-                padding: 60px 24px;
+                padding: 60px 16px;
+                max-width: 100%;
+                margin: 0;
             }
 
             .faq-section h2 {
                 font-size: 2rem;
             }
+
+            .faq-section > p {
+                max-width: 100%;
+            }
         }
 
         @media (max-width: 480px) {
+            body.menu-open {
+                overflow: hidden;
+            }
+
             .navbar-container {
-                padding: 0 16px;
-                height: 60px;
+                padding: 0 12px;
+                height: 70px;
             }
 
             .navbar-logo {
-                font-size: 1.1rem;
+                font-size: 1rem;
             }
 
             .logo-icon {
-                width: 36px;
-                height: 36px;
-                font-size: 0.9rem;
+                width: 32px;
+                height: 32px;
+                font-size: 0.85rem;
             }
 
             .hero-premium {
-                padding: 40px 16px;
+                padding: 40px 12px;
+            }
+
+            .hero-content {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            .hero-badge {
+                font-size: 0.8rem;
             }
 
             .hero-title {
-                font-size: 2rem;
-                letter-spacing: -0.8px;
+                font-size: 1.8rem;
+                letter-spacing: -0.5px;
             }
 
             .hero-description {
-                font-size: 1rem;
+                max-width: 100%;
+                font-size: 0.95rem;
             }
 
             .hero-cta {
@@ -754,35 +836,67 @@
             }
 
             .contact-section {
-                padding: 40px 16px;
+                padding: 32px 12px;
+                max-width: 100%;
+                margin: 0;
             }
 
             .contact-info h2 {
-                font-size: 1.6rem;
+                font-size: 1.4rem;
             }
 
-            .contact-form {
-                padding: 24px;
+            .contact-info p {
+                font-size: 0.95rem;
+            }
+
+            .contact-methods {
+                gap: 12px;
             }
 
             .contact-method {
-                padding: 16px;
+                padding: 12px;
+            }
+
+            .contact-method-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .contact-form {
+                padding: 20px;
+                max-width: 100%;
+            }
+
+            .contact-form h2 {
+                font-size: 1.3rem;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                font-size: 16px;
             }
 
             .faq-section {
-                padding: 40px 16px;
+                padding: 32px 12px;
+                max-width: 100%;
+                margin: 0;
             }
 
             .faq-section h2 {
-                font-size: 1.6rem;
+                font-size: 1.4rem;
+            }
+
+            .faq-item {
+                padding: 12px;
             }
 
             footer {
-                padding: 32px 16px;
+                padding: 24px 12px;
             }
 
             .footer-links {
-                gap: 16px;
+                gap: 12px;
+                font-size: 0.85rem;
             }
         }
     </style>
@@ -795,19 +909,25 @@
                 <div class="logo-icon">F</div>
                 <span>Flex<strong>Work</strong></span>
             </a>
+            <div class="nav-actions" style="display:flex; align-items:center;">
+    <button
+        class="theme-toggle"
+        onclick="toggleTheme()"
+        aria-label="Toggle theme"
+        style="display:inline-flex; align-items:center; margin-right:6px;"
+    >
+        🌙
+    </button>
+
 
             <nav class="navbar-menu">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="about-us.html" class="nav-link">About</a>
                 <a href="contact-uss.html" class="nav-link active">Contact</a>
                 <a href="categories.html" class="nav-link">Jobs</a>
+                <a href="auth.html#login" class="btn btn-outline">Login</a>
             </nav>
 
-            <div class="navbar-actions">
-                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
-                <a href="auth.html#login" class="btn btn-outline">Login</a>
-                <a href="auth.html#signup" class="btn btn-primary">Sign Up</a>
-            </div>
 
             <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
                 <span></span>
@@ -1029,22 +1149,53 @@
             }
         });
 
-        // Hamburger Menu
+        // Hamburger Menu - Improved mobile menu toggle
         const hamburgerBtn = document.getElementById('hamburgerBtn');
         const navbarMenu = document.querySelector('.navbar-menu');
 
-        if (hamburgerBtn) {
-            hamburgerBtn.addEventListener('click', () => {
-                navbarMenu.style.display = navbarMenu.style.display === 'flex' ? 'none' : 'flex';
-                hamburgerBtn.setAttribute('aria-expanded', 
-                    hamburgerBtn.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+        if (hamburgerBtn && navbarMenu) {
+            hamburgerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = navbarMenu.classList.toggle('open');
+                hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                hamburgerBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+                
+                // Prevent scrolling when menu is open
+                if (isOpen) {
+                    document.body.classList.add('menu-open');
+                } else {
+                    document.body.classList.remove('menu-open');
+                }
             });
 
+            // Close menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!navbarMenu.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+                    if (navbarMenu.classList.contains('open')) {
+                        navbarMenu.classList.remove('open');
+                        hamburgerBtn.setAttribute('aria-expanded', 'false');
+                        document.body.classList.remove('menu-open');
+                    }
+                }
+            });
+
+            // Close menu when clicking nav links
             document.querySelectorAll('.nav-link').forEach(link => {
                 link.addEventListener('click', () => {
-                    navbarMenu.style.display = 'none';
+                    navbarMenu.classList.remove('open');
                     hamburgerBtn.setAttribute('aria-expanded', 'false');
+                    hamburgerBtn.setAttribute('aria-label', 'Open menu');
+                    document.body.classList.remove('menu-open');
                 });
+            });
+
+            // Close menu on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && navbarMenu.classList.contains('open')) {
+                    navbarMenu.classList.remove('open');
+                    hamburgerBtn.setAttribute('aria-expanded', 'false');
+                    document.body.classList.remove('menu-open');
+                }
             });
         }
 

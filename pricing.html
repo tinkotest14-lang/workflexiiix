@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexible Pricing Plans - FlexWork | Choose Your Perfect Plan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #4a9ecc; --accent: #ff6b35; --dark-bg: #0f1724; --light-bg: #ffffff; --text-primary: #0f1724; --text-secondary: #586574; --border-color: rgba(74, 158, 204, 0.15); --shadow: 0 12px 32px rgba(74, 158, 204, 0.15); }
+        [data-theme="dark"] { --dark-bg: #0f1724; --light-bg: #1a2642; --text-primary: #e6f2ff; --text-secondary: #99b4d1; --border-color: rgba(92, 187, 246, 0.2); }
+        html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--light-bg); color: var(--text-primary); line-height: 1.6; transition: background 0.4s ease; }
+        body[data-theme="dark"] { background: var(--dark-bg); }
+        body.menu-open { overflow: hidden; }
+        
+        /* NAVBAR */
+        .navbar { position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); box-shadow: var(--shadow); }
+        body[data-theme="dark"] .navbar { background: rgba(18, 18, 18, 0.85); border-bottom-color: rgba(92, 187, 246, 0.12); }
+        .navbar-container { max-width: 1400px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 32px; }
+        .navbar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 900; font-size: 1.25rem; color: var(--primary); }
+        .logo-icon { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; }
+        .navbar-menu { display: flex; gap: 32px; align-items: center; }
+        .nav-link { text-decoration: none; color: var(--text-primary); font-weight: 600; transition: color 0.3s ease; }
+        .nav-link:hover, .nav-link.active { color: var(--accent); }
+        .navbar-actions { display: flex; gap: 16px; align-items: center; }
+        .theme-toggle { background: transparent; border: 0; cursor: pointer; font-size: 1.3rem; }
+        .btn { padding: 10px 24px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: all 0.3s ease; border: 0; cursor: pointer; }
+        .btn-outline { color: var(--primary); background: transparent; border: 2px solid var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; box-shadow: var(--shadow); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(74, 158, 204, 0.25); }
+        .hamburger { display: none; flex-direction: column; gap: 6px; background: transparent; border: 0; cursor: pointer; padding: 8px; }
+        .hamburger span { width: 28px; height: 3px; background: var(--primary); border-radius: 2px; transition: all 0.3s ease; }
+        .navbar-menu.open { display: flex; flex-direction: column; position: fixed; top: 70px; left: 0; right: 0; bottom: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); padding: 20px; gap: 0; z-index: 98; overflow-y: auto; }
+        body[data-theme="dark"] .navbar-menu.open { background: rgba(15, 23, 36, 0.98); }
+        .navbar-menu.open .nav-link { padding: 16px 12px; border-bottom: 1px solid var(--border-color); display: block; color: var(--text-primary); }
+        
+        @media (max-width: 768px) {
+            .navbar-menu { display: none; }
+            .hamburger { display: flex; }
+        }
+
+        /* HERO */
+        .hero { padding: 100px 40px; text-align: center; background: linear-gradient(135deg, #fff 0%, #f6fbff 50%, rgba(74, 158, 204, 0.03) 100%); max-width: 100%; margin: 0 auto; }
+        body[data-theme="dark"] .hero { background: linear-gradient(135deg, #0f1724 0%, #1a2642 50%, rgba(92, 187, 246, 0.04) 100%); }
+        .hero-content { max-width: 800px; margin: 0 auto; }
+        .badge { display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; background: rgba(74, 158, 204, 0.1); border: 2px solid var(--primary); border-radius: 50px; color: var(--primary); font-weight: 700; margin-bottom: 16px; }
+        body[data-theme="dark"] .badge { background: rgba(92, 187, 246, 0.15); border-color: #5cbaf6; color: #5cbaf6; }
+        .hero h1 { font-size: 2.8rem; font-weight: 900; margin-bottom: 12px; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { max-width: 800px; margin: 0 auto 24px; color: var(--text-secondary); line-height: 1.8; font-size: 1.05rem; }
+
+        /* PRICING */
+        .pricing-wrapper { max-width: 1200px; margin: 0 auto; padding: 80px 40px; }
+        .intro { text-align: center; margin-bottom: 60px; }
+        .intro h2 { font-size: 2.2rem; font-weight: 900; margin-bottom: 16px; }
+        .intro p { color: var(--text-secondary); max-width: 700px; margin: 0 auto; line-height: 1.8; font-size: 1rem; }
+        .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-bottom: 60px; }
+        .card { padding: 36px; border-radius: 16px; border: 2px solid var(--border-color); background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(20px); transition: all 0.4s ease; position: relative; }
+        body[data-theme="dark"] .card { background: rgba(26, 38, 66, 0.5); }
+        .card:hover { transform: translateY(-8px); border-color: var(--primary); box-shadow: var(--shadow); }
+        .card.featured { border-color: var(--accent); background: linear-gradient(135deg, rgba(255, 107, 53, 0.08), rgba(74, 158, 204, 0.08)); transform: scale(1.05); }
+        .badge-popular { position: absolute; top: -12px; right: 24px; background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; padding: 6px 16px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+        .card-title { font-size: 1.5rem; font-weight: 900; margin-bottom: 12px; }
+        .price { font-size: 3rem; font-weight: 900; margin: 16px 0; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-desc { color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6; font-size: 0.95rem; }
+        .features { list-style: none; margin: 24px 0; }
+        .features li { padding: 8px 0; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; font-size: 0.95rem; }
+        .features li:before { content: '✓'; color: var(--accent); font-weight: 900; font-size: 1.1rem; }
+        .card .btn { width: 100%; margin-top: 24px; }
+
+        /* WHY CHOOSE */
+        .why-choose { max-width: 900px; margin: 0 auto; padding: 40px; background: rgba(74, 158, 204, 0.05); border-radius: 16px; border: 1px solid var(--border-color); }
+        .why-choose h3 { font-size: 1.4rem; font-weight: 900; margin-bottom: 24px; }
+        .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .why-item h4 { font-weight: 700; margin-bottom: 8px; }
+        .why-item p { color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* FOOTER */
+        footer { background: rgba(255, 255, 255, 0.5); border-top: 1px solid var(--border-color); padding: 48px 40px 28px; text-align: center; }
+        body[data-theme="dark"] footer { background: rgba(18, 18, 18, 0.5); border-top-color: rgba(92, 187, 246, 0.12); }
+        .footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+        .footer-links a { text-decoration: none; color: var(--primary); font-weight: 700; transition: color 0.3s ease; }
+        .footer-links a:hover { color: var(--accent); }
+        .footer-bottom { color: var(--text-secondary); font-size: 0.9rem; }
+
+        @media (max-width: 1024px) { .cards { grid-template-columns: repeat(2, 1fr); } .card.featured { scale: 1; } }
+        @media (max-width: 768px) { .navbar-container { padding: 0 20px; } .navbar-menu { display: none; } .hamburger { display: flex; } .hero { padding: 60px 24px; } .hero h1 { font-size: 2rem; } .pricing-wrapper { padding: 60px 24px; } .cards { grid-template-columns: 1fr; gap: 20px; } .card { padding: 24px; } .intro h2 { font-size: 1.8rem; } .why-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 480px) { .navbar-container { padding: 0 16px; height: 60px; } .hero { padding: 40px 16px; } .hero h1 { font-size: 1.6rem; } .pricing-wrapper { padding: 40px 16px; } .price { font-size: 2.2rem; } .footer-links { gap: 12px; font-size: 0.9rem; } }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+        <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <div class="logo-icon">F</div>
+                <span>Flex<strong>Work</strong></span>
+            </a>
+            <div class="nav-actions" style="display:flex; align-items:center;">
+    <button
+        class="theme-toggle"
+        onclick="toggleTheme()"
+        aria-label="Toggle theme"
+        style="display:inline-flex; align-items:center; margin-right:6px;"
+    >
+        🌙
+    </button>
+
+
+            <nav class="navbar-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about-us.html" class="nav-link">About</a>
+                <a href="contact-uss.html" class="nav-link active">Contact</a>
+                <a href="categories.html" class="nav-link">Jobs</a>
+                <a href="auth.html#login" class="btn btn-outline">Login</a>
+            </nav>
+
+
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="badge">💰 Transparent Pricing</div>
+        <h1>Flexible Plans for Every Career Stage</h1>
+        <p>Choose the plan that fits your professional journey. Whether you're exploring remote opportunities or leading a global team, FlexWork offers transparent pricing with no hidden fees. Access thousands of verified job listings, personalized career coaching, and dedicated support to accelerate your success in the remote work landscape. All plans include our 30-day satisfaction guarantee, so you can try risk-free and experience the FlexWork difference that over 10 million professionals trust.</p>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing-wrapper">
+        <div class="intro">
+            <h2>Simple, Honest Pricing</h2>
+            <p>We believe in transparency and value. All pricing is upfront with no hidden charges, and you can upgrade or downgrade anytime. Flexible commitment—cancel anytime if you're not satisfied. Compare our plans below to find the right fit for your professional growth and career ambitions.</p>
+        </div>
+
+        <div class="cards">
+            <!-- Starter -->
+            <div class="card">
+                <h3 class="card-title">Starter</h3>
+                <div class="price">$0</div>
+                <p class="card-desc">Perfect for exploring remote work opportunities and building your professional brand with zero financial risk and unlimited potential.</p>
+                <ul class="features">
+                    <li>5,000+ verified job listings</li>
+                    <li>Weekly job alerts</li>
+                    <li>Basic profile creation</li>
+                    <li>Community forum access</li>
+                    <li>Email support</li>
+                    <li>Job application tracking</li>
+                </ul>
+                <a href="auth.html#signup" class="btn btn-outline">Create Free Account</a>
+            </div>
+
+            <!-- Professional -->
+            <div class="card featured">
+                <div class="badge-popular">Most Popular</div>
+                <h3 class="card-title">Professional</h3>
+                <div class="price">$29<span style="font-size: 0.6em; margin-left: 4px;">/month</span></div>
+                <p class="card-desc">Accelerate your job search with advanced features, personalized matching, and career coaching to land your dream remote role faster and confidently.</p>
+                <ul class="features">
+                    <li>All Starter features included</li>
+                    <li>Unlimited job applications</li>
+                    <li>Real-time hourly job alerts</li>
+                    <li>Resume review & optimization</li>
+                    <li>2 interview coaching sessions/month</li>
+                    <li>Priority email & chat support</li>
+                    <li>Skills assessment tools</li>
+                    <li>Salary benchmarking by role & region</li>
+                </ul>
+                <a href="auth.html#signup" class="btn btn-primary">Start Free Trial</a>
+            </div>
+
+            <!-- Enterprise -->
+            <div class="card">
+                <h3 class="card-title">Enterprise</h3>
+                <div class="price" style="font-size: 1.8rem;">Custom</div>
+                <p class="card-desc">Comprehensive solutions for large organizations and teams hiring at scale with dedicated support, custom integrations, and flexible terms.</p>
+                <ul class="features">
+                    <li>Unlimited team member seats</li>
+                    <li>Custom job posting limits</li>
+                    <li>Dedicated account manager</li>
+                    <li>Advanced analytics & reporting</li>
+                    <li>API access & integrations</li>
+                    <li>White-label options</li>
+                    <li>Priority 24/7 phone support</li>
+                    <li>Custom SLA agreements</li>
+                </ul>
+                <a href="contact-uss.html" class="btn btn-outline">Contact Sales</a>
+            </div>
+        </div>
+
+        <!-- Why Choose -->
+        <div class="why-choose">
+            <h3>Why Choose FlexWork?</h3>
+            <div class="why-grid">
+                <div class="why-item">
+                    <h4>✓ Completely Transparent</h4>
+                    <p>All pricing is upfront with zero hidden fees. What you see is what you pay—no surprise charges ever.</p>
+                </div>
+                <div class="why-item">
+                    <h4>✓ 30-Day Guarantee</h4>
+                    <p>Full refund if you don't see measurable value within 30 days. We're confident in our platform.</p>
+                </div>
+                <div class="why-item">
+                    <h4>✓ Every Listing Verified</h4>
+                    <p>Manual review of every job posting. We reject scams so you never waste time on fake opportunities.</p>
+                </div>
+                <div class="why-item">
+                    <h4>✓ Global 24/7 Support</h4>
+                    <p>Multilingual support team available around the clock to help you succeed from anywhere in the world.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about-uss.html">About</a>
+            <a href="contact-uss.html">Contact</a>
+            <a href="careers.html">Careers</a>
+            <a href="faq.html">FAQ</a>
+            <a href="termsandconditions.html">Terms</a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 FlexWork. All rights reserved. | Empowering remote professionals worldwide.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.hasAttribute('data-theme');
+            if (isDark) {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+            }
+        });
+
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navbarMenu = document.querySelector('.navbar-menu');
+
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', () => {
+                const isOpen = navbarMenu.classList.toggle('open');
+                hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                hamburgerBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navbarMenu.classList.remove('open');
+                    hamburgerBtn.setAttribute('aria-expanded', 'false');
+                    hamburgerBtn.setAttribute('aria-label', 'Open menu');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

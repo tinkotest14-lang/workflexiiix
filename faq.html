@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FAQ - Frequently Asked Questions | FlexWork Remote Jobs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #4a9ecc; --accent: #ff6b35; --dark-bg: #0f1724; --light-bg: #ffffff; --text-primary: #0f1724; --text-secondary: #586574; --border-color: rgba(74, 158, 204, 0.15); --shadow: 0 12px 32px rgba(74, 158, 204, 0.15); }
+        [data-theme="dark"] { --dark-bg: #0f1724; --light-bg: #1a2642; --text-primary: #e6f2ff; --text-secondary: #99b4d1; --border-color: rgba(92, 187, 246, 0.2); }
+        html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--light-bg); color: var(--text-primary); line-height: 1.6; transition: background 0.4s ease; }
+        body[data-theme="dark"] { background: var(--dark-bg); }
+        body.menu-open { overflow: hidden; }
+
+        /* NAVBAR */
+        .navbar { position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); box-shadow: var(--shadow); }
+        body[data-theme="dark"] .navbar { background: rgba(18, 18, 18, 0.85); border-bottom-color: rgba(92, 187, 246, 0.12); }
+        .navbar-container { max-width: 1400px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 32px; }
+        .navbar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 900; font-size: 1.25rem; color: var(--primary); }
+        .logo-icon { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; }
+        .navbar-menu { display: flex; gap: 32px; align-items: center; }
+        .nav-link { text-decoration: none; color: var(--text-primary); font-weight: 600; transition: color 0.3s ease; }
+        .nav-link:hover, .nav-link.active { color: var(--accent); }
+        .navbar-actions { display: flex; gap: 16px; align-items: center; }
+        .theme-toggle { background: transparent; border: 0; cursor: pointer; font-size: 1.3rem; }
+        .btn { padding: 10px 24px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: all 0.3s ease; border: 0; cursor: pointer; }
+        .btn-outline { color: var(--primary); background: transparent; border: 2px solid var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; box-shadow: var(--shadow); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(74, 158, 204, 0.25); }
+        .hamburger { display: none; flex-direction: column; gap: 6px; background: transparent; border: 0; cursor: pointer; padding: 8px; }
+        .hamburger span { width: 28px; height: 3px; background: var(--primary); border-radius: 2px; transition: all 0.3s ease; }
+        .navbar-menu.open { display: flex; flex-direction: column; position: fixed; top: 70px; left: 0; right: 0; bottom: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); padding: 20px; gap: 0; z-index: 98; overflow-y: auto; }
+        body[data-theme="dark"] .navbar-menu.open { background: rgba(15, 23, 36, 0.98); }
+        .navbar-menu.open .nav-link { padding: 16px 12px; border-bottom: 1px solid var(--border-color); display: block; color: var(--text-primary); }
+
+        /* HERO */
+        .hero { padding: 80px 40px; text-align: center; background: linear-gradient(135deg, #fff 0%, #f6fbff 50%, rgba(74, 158, 204, 0.03) 100%); }
+        body[data-theme="dark"] .hero { background: linear-gradient(135deg, #0f1724 0%, #1a2642 50%, rgba(92, 187, 246, 0.04) 100%); }
+        .hero h1 { font-size: 2.6rem; font-weight: 900; margin-bottom: 12px; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { max-width: 800px; margin: 0 auto; color: var(--text-secondary); line-height: 1.8; font-size: 1.05rem; }
+
+        /* FAQ SECTION */
+        .faq-wrapper { max-width: 1000px; margin: 0 auto; padding: 80px 40px; }
+        .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .faq-item { padding: 24px; background: rgba(255, 255, 255, 0.6); border: 1.5px solid var(--border-color); border-radius: 14px; backdrop-filter: blur(20px); cursor: pointer; transition: all 0.3s ease; }
+        body[data-theme="dark"] .faq-item { background: rgba(26, 38, 66, 0.5); }
+        .faq-item:hover { background: rgba(255, 255, 255, 0.8); border-color: var(--primary); transform: translateY(-4px); box-shadow: var(--shadow); }
+        .faq-question { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 1.05rem; color: var(--text-primary); user-select: none; }
+        .faq-icon { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; color: white; font-size: 0.9rem; transition: transform 0.3s ease; flex-shrink: 0; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; margin-top: 0; }
+        .faq-item.active .faq-answer { max-height: 300px; margin-top: 16px; }
+
+        /* CONTACT CTA */
+        .contact-cta { max-width: 700px; margin: 60px auto 0; padding: 40px; text-align: center; background: rgba(74, 158, 204, 0.05); border-radius: 16px; border: 1px solid var(--border-color); }
+        .contact-cta h3 { font-size: 1.4rem; font-weight: 900; margin-bottom: 12px; }
+        .contact-cta p { color: var(--text-secondary); margin-bottom: 24px; line-height: 1.7; }
+
+        /* FOOTER */
+        footer { background: rgba(255, 255, 255, 0.5); border-top: 1px solid var(--border-color); padding: 48px 40px 28px; text-align: center; }
+        body[data-theme="dark"] footer { background: rgba(18, 18, 18, 0.5); border-top-color: rgba(92, 187, 246, 0.12); }
+        .footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+        .footer-links a { text-decoration: none; color: var(--primary); font-weight: 700; transition: color 0.3s ease; }
+        .footer-links a:hover { color: var(--accent); }
+        .footer-bottom { color: var(--text-secondary); font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            .navbar-container { padding: 0 20px; }
+            .navbar-menu { display: none; }
+            .hamburger { display: flex; }
+            .hero { padding: 60px 24px; }
+            .hero h1 { font-size: 2rem; }
+            .faq-wrapper { padding: 60px 24px; }
+            .faq-grid { grid-template-columns: 1fr; gap: 16px; }
+        }
+        @media (max-width: 480px) {
+            .navbar-container { padding: 0 16px; height: 60px; }
+            .hero { padding: 40px 16px; }
+            .hero h1 { font-size: 1.6rem; }
+            .faq-wrapper { padding: 40px 16px; }
+            .faq-item { padding: 20px; }
+            .contact-cta { padding: 28px 20px; }
+            .footer-links { gap: 12px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <div class="logo-icon">F</div>
+                <span>Flex<strong>Work</strong></span>
+            </a>
+            <div class="nav-actions" style="display:flex; align-items:center;">
+    <button
+        class="theme-toggle"
+        onclick="toggleTheme()"
+        aria-label="Toggle theme"
+        style="display:inline-flex; align-items:center; margin-right:6px;"
+    >
+        🌙
+    </button>
+
+
+            <nav class="navbar-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about-us.html" class="nav-link">About</a>
+                <a href="contact-uss.html" class="nav-link active">Contact</a>
+                <a href="categories.html" class="nav-link">Jobs</a>
+                <a href="auth.html#login" class="btn btn-outline">Login</a>
+            </nav>
+
+
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Frequently Asked Questions</h1>
+        <p>Get answers to common questions about FlexWork, our platform, pricing, job verification process, and how we're revolutionizing the remote work landscape. Our comprehensive FAQ covers everything from account management to career development resources. If you can't find what you're looking for, our support team is here to help 24/7 with personalized assistance tailored to your needs.</p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-wrapper">
+        <div class="faq-grid">
+            <!-- FAQ 1 -->
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <span>How does FlexWork verify job listings?</span>
+                    <div class="faq-icon">▼</div>
+                </div>
+                <p class="faq-answer">Every single job listing undergoes a rigorous multi-step verification process. Our expert team manually reviews company legitimacy, validates contact information, assesses job requirements, checks payment practices, and monitors for common scam indicators. We use advanced automated signals combined with human expertise to ensure quality and authenticity before any position is published on our platform. This approach takes time but ensures you only see legitimate opportunities from established companies.</p>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <span>What makes FlexWork different from other job boards?</span>
+                    <div class="faq-icon">▼</div>
+                </div>
+                <p class="faq-answer">Unlike most job boards that rely on automated systems and algorithmic matching, FlexWork employs manual review of every single listing. We don't accept automated postings—each job is personally vetted by our expert team. We prioritize authenticity and quality over quantity, turning away scams and low-quality positions that other platforms allow. Our community of over 10 million professionals trusts us precisely because we make protection and integrity our top priority.</p>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <span>Is FlexWork available globally?</span>
+                    <div class="faq-icon">▼</div>
+                </div>
+                <p class="faq-answer">Yes! FlexWork serves job seekers in 180+ countries across all continents and time zones. We support positions from employers worldwide and offer multilingual support in 25+ languages. Whether you're in Asia, Africa, Europe, the Americas, or Oceania, our platform is designed to serve remote professionals globally. Remote work truly knows no borders on FlexWork—we believe talent is distributed worldwide.</p>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <span>What's the difference between Free and Professional plans?</span>
+                    <div class="faq-icon">▼</div>
+                </div>
+                <p class="faq-answer">Free members get access to our curated job listings and limited monthly applications, perfect for exploring opportunities. Professional members enjoy unlimited applications, advanced job matching, hourly alerts, resume coaching, interview preparation sessions, priority support, and skill assessments. We designed these tiers so members can start free and upgrade as they begin seeing traction in their job search. Most active job seekers upgrade within weeks after experiencing the value.</p>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <span>How does billing and the refund policy work?</span>
+                    <div class="faq-icon">▼</div>
+                </div>
+                <p class="faq-answer">Paid plans are billed monthly or annually on your chosen schedule. If you believe you've been billed incorrectly or encounter technical issues, contact our support team within 30 days for evaluation. We provide full refunds for billing errors and situations covered by our 30-day satisfaction guarantee. If you don't see measurable value within 30 days, we'll refund 100% of your payment. Our goal is your success, not just the sale.</p>
+            </div>
+
+            <!-- FAQ 6 -->
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <span>What resources are available for employers?</span>
+                    <div class="faq-icon">▼</div>
+                </div>
+                <p class="faq-answer">Our employer platform includes job postings, applicant tracking systems, candidate screening tools, skill matching algorithms, and integrations with major HR tools like Workable and BambooHR. Enterprise customers get dedicated onboarding, custom analytics dashboards, API access for custom workflows, white-label options, and strategic hiring consultants to help build effective remote teams. We support everything from startup hiring to enterprise-scale recruitment.</p>
+            </div>
+
+            <!-- FAQ 7 -->
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <span>How do you handle disputes and fraud reports?</span>
+                    <div class="faq-icon">▼</div>
+                </div>
+                <p class="faq-answer">If you encounter a suspicious listing or believe you've been targeted by a fraudulent posting, report it immediately through our platform. Our dedicated safety team investigates every report within 24 hours. Actions may include delisting jobs, blocking abusive accounts, refunding affected users, and sharing information with other platforms. We prioritize user safety and have zero tolerance for fraud, taking aggressive action against bad actors.</p>
+            </div>
+
+            <!-- FAQ 8 -->
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <span>Can I update my location and timezone preferences?</span>
+                    <div class="faq-icon">▼</div>
+                </div>
+                <p class="faq-answer">Absolutely. You can update your location, timezone, work schedule preferences, and communication settings anytime from your profile. These preferences tailor job recommendations and alerts to match your availability and geographic constraints. You can also specify which time zones you're comfortable working with, job types you prefer, salary ranges, and company cultures that appeal to you. Your profile is fully customizable to match your ideal role.</p>
+            </div>
+        </div>
+
+        <!-- Contact CTA -->
+        <div class="contact-cta">
+            <h3>Didn't find your answer?</h3>
+            <p>Our support team is here to help 24/7. Whether you have questions about your account, need technical assistance, or want personalized career guidance, we're ready to support you on your remote work journey.</p>
+            <a href="contact-uss.html" class="btn btn-primary">Contact Support Team</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about-uss.html">About</a>
+            <a href="contact-uss.html">Contact</a>
+            <a href="careers.html">Careers</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="termsandconditions.html">Terms</a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 FlexWork. All rights reserved. | Empowering remote professionals worldwide.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.hasAttribute('data-theme');
+            if (isDark) {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+            }
+        });
+
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navbarMenu = document.querySelector('.navbar-menu');
+
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', () => {
+                const isOpen = navbarMenu.classList.toggle('open');
+                hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                hamburgerBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navbarMenu.classList.remove('open');
+                    hamburgerBtn.setAttribute('aria-expanded', 'false');
+                    hamburgerBtn.setAttribute('aria-label', 'Open menu');
+                });
+            });
+        }
+
+        function toggleFAQ(item) {
+            item.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

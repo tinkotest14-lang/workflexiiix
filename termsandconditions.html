@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terms & Conditions - FlexWork | Legal Agreement</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #4a9ecc; --accent: #ff6b35; --dark-bg: #0f1724; --light-bg: #ffffff; --text-primary: #0f1724; --text-secondary: #586574; --border-color: rgba(74, 158, 204, 0.15); --shadow: 0 12px 32px rgba(74, 158, 204, 0.15); }
+        [data-theme="dark"] { --dark-bg: #0f1724; --light-bg: #1a2642; --text-primary: #e6f2ff; --text-secondary: #99b4d1; --border-color: rgba(92, 187, 246, 0.2); }
+        html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--light-bg); color: var(--text-primary); line-height: 1.7; transition: background 0.4s ease; }
+        body[data-theme="dark"] { background: var(--dark-bg); }
+        body.menu-open { overflow: hidden; }
+
+        /* NAVBAR */
+        .navbar { position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); box-shadow: var(--shadow); }
+        body[data-theme="dark"] .navbar { background: rgba(18, 18, 18, 0.85); border-bottom-color: rgba(92, 187, 246, 0.12); }
+        .navbar-container { max-width: 1400px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 32px; }
+        .navbar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 900; font-size: 1.25rem; color: var(--primary); }
+        .logo-icon { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; }
+        .navbar-menu { display: flex; gap: 32px; align-items: center; }
+        .nav-link { text-decoration: none; color: var(--text-primary); font-weight: 600; transition: color 0.3s ease; }
+        .nav-link:hover, .nav-link.active { color: var(--accent); }
+        .navbar-actions { display: flex; gap: 16px; align-items: center; }
+        .theme-toggle { background: transparent; border: 0; cursor: pointer; font-size: 1.3rem; }
+        .btn { padding: 10px 24px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: all 0.3s ease; border: 0; cursor: pointer; }
+        .btn-outline { color: var(--primary); background: transparent; border: 2px solid var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; box-shadow: var(--shadow); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(74, 158, 204, 0.25); }
+        .hamburger { display: none; flex-direction: column; gap: 6px; background: transparent; border: 0; cursor: pointer; padding: 8px; }
+        .hamburger span { width: 28px; height: 3px; background: var(--primary); border-radius: 2px; transition: all 0.3s ease; }
+        .navbar-menu.open { display: flex; flex-direction: column; position: fixed; top: 70px; left: 0; right: 0; bottom: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); padding: 20px; gap: 0; z-index: 98; overflow-y: auto; }
+        body[data-theme="dark"] .navbar-menu.open { background: rgba(15, 23, 36, 0.98); }
+        .navbar-menu.open .nav-link { padding: 16px 12px; border-bottom: 1px solid var(--border-color); display: block; color: var(--text-primary); }
+
+        /* CONTENT */
+        .content-wrapper { max-width: 900px; margin: 0 auto; padding: 60px 40px; }
+        h1 { font-size: 2.4rem; font-weight: 900; margin-bottom: 12px; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .meta { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 36px; }
+        p { color: var(--text-secondary); margin-bottom: 16px; }
+        h2 { font-size: 1.3rem; font-weight: 900; margin: 32px 0 16px; color: var(--text-primary); }
+        h3 { font-size: 1.1rem; font-weight: 700; margin: 20px 0 8px; color: var(--text-primary); }
+        ul { margin: 16px 0 16px 24px; }
+        li { margin-bottom: 8px; color: var(--text-secondary); }
+        strong { color: var(--text-primary); }
+
+        /* FOOTER */
+        footer { background: rgba(255, 255, 255, 0.5); border-top: 1px solid var(--border-color); padding: 48px 40px 28px; text-align: center; }
+        body[data-theme="dark"] footer { background: rgba(18, 18, 18, 0.5); border-top-color: rgba(92, 187, 246, 0.12); }
+        .footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+        .footer-links a { text-decoration: none; color: var(--primary); font-weight: 700; transition: color 0.3s ease; }
+        .footer-links a:hover { color: var(--accent); }
+        .footer-bottom { color: var(--text-secondary); font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            .navbar-container { padding: 0 20px; }
+            .navbar-menu { display: none; }
+            .hamburger { display: flex; }
+            .content-wrapper { padding: 40px 24px; }
+            h1 { font-size: 1.8rem; }
+        }
+        @media (max-width: 480px) {
+            .navbar-container { padding: 0 16px; height: 60px; }
+            .content-wrapper { padding: 30px 16px; }
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+        <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <div class="logo-icon">F</div>
+                <span>Flex<strong>Work</strong></span>
+            </a>
+            <div class="nav-actions" style="display:flex; align-items:center;">
+    <button
+        class="theme-toggle"
+        onclick="toggleTheme()"
+        aria-label="Toggle theme"
+        style="display:inline-flex; align-items:center; margin-right:6px;"
+    >
+        🌙
+    </button>
+
+
+            <nav class="navbar-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about-us.html" class="nav-link">About</a>
+                <a href="contact-uss.html" class="nav-link active">Contact</a>
+                <a href="categories.html" class="nav-link">Jobs</a>
+                <a href="auth.html#login" class="btn btn-outline">Login</a>
+            </nav>
+
+
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="content-wrapper">
+        <h1>Terms & Conditions</h1>
+        <p class="meta">Last updated: December 2025 • Please read these terms carefully as they govern your use of FlexWork's platform and services.</p>
+
+        <p>These Terms & Conditions ("Terms") describe the rules and regulations for the use of FlexWork's website, mobile applications, and related services. By accessing or using our platform, creating an account, purchasing services, or interacting with our community in any way, you agree to these Terms and any policies incorporated by reference. If you do not agree with any part of these Terms, please do not use FlexWork services. We reserve the right to modify these Terms at any time, and your continued use of the platform constitutes acceptance of updated Terms.</p>
+
+        <h2>1. Acceptance of Terms & Platform Use</h2>
+        <p>When you create an account, purchase services, apply for jobs, post opportunities, or interact with our platform, you accept and agree to be bound by these Terms. Separate terms may apply to specific services or features; in those cases, those additional terms supplement and take precedence over these general Terms. You represent that you are at least 18 years old, have the legal capacity to enter into contracts, and are not prohibited from using employment services in your jurisdiction.</p>
+
+        <h2>2. Account Responsibilities & Security</h2>
+        <p>Users are entirely responsible for maintaining confidentiality of account credentials, including usernames and passwords, and for all activity occurring under their accounts. You agree to notify us immediately of any unauthorized access or security breach. We reserve the right to suspend or terminate accounts that violate our policies, pose risks to community members, engage in fraudulent activity, or breach these Terms. Account security is your responsibility, and FlexWork is not liable for unauthorized access resulting from your negligence in protecting credentials.</p>
+
+        <h2>3. User Content & Conduct Standards</h2>
+        <p>Users retain full ownership of content they create and post, including profile information, resume materials, and messages. By posting, you grant FlexWork a worldwide, royalty-free, non-exclusive license to host, display, distribute, and promote such content for operating our service. You agree not to post fraudulent, defamatory, obscene, illegal, harassing, discriminatory, or otherwise prohibited content. We reserve the right to remove content violating these standards, suspend accounts, and take legal action where appropriate. Content must be truthful, original, and respect others' intellectual property rights.</p>
+
+        <h2>4. Payments, Billing & Refund Policy</h2>
+        <p>Paid services are billed according to your chosen plan and billing cycle. All prices exclude applicable taxes unless otherwise stated. By providing payment information, you authorize FlexWork to charge your account for services. Refunds are considered based on our satisfaction guarantee and may be granted for eligible cases, including billing errors or failure to deliver agreed services. Our 30-day satisfaction guarantee allows refunds if you don't see measurable value within 30 days. Monthly subscriptions renew automatically unless cancelled; annual plans may include promotional discounts. Cancellation is effective at the end of your current billing period.</p>
+
+        <h2>5. Prohibited Activities & Violations</h2>
+        <p>You must not misuse our services, including attempting to reverse-engineer functionality, circumvent security measures, use bots for automated scraping, distribute viruses or malware, conduct phishing attacks, impersonate others, harass community members, or engage in fraudulent activity. Violations result in immediate account suspension, potential legal action, and cooperation with law enforcement. Repeated violations or severe breaches will result in permanent platform ban and may lead to civil or criminal prosecution depending on jurisdiction and violation severity.</p>
+
+        <h2>6. Intellectual Property Rights</h2>
+        <p>All site content, design elements, trademarks, logos, graphics, and materials provided by FlexWork remain our property or that of our licensors and are protected under copyright and trademark law. You retain rights to your original content but must respect others' intellectual property. You may not reproduce, distribute, modify, or create derivative works from FlexWork proprietary content without express written permission. Unauthorized use may result in civil and criminal penalties under applicable intellectual property laws.</p>
+
+        <h2>7. Disclaimers & Limitation of Liability</h2>
+        <p>To the maximum extent permitted by law, FlexWork provides services on an "as-is" and "as-available" basis, disclaiming all warranties—express, implied, or statutory. We don't guarantee uninterrupted service, error-free content, or specific employment outcomes. We're not liable for indirect, incidental, consequential, special, or punitive damages arising from your platform use, even if advised of such damage possibility. Our maximum liability is limited to amounts you paid for services in the past 12 months. Some jurisdictions don't allow liability limitations; in those cases, liability is limited to maximum extent permitted by law.</p>
+
+        <h2>8. Termination of Services</h2>
+        <p>Either party may terminate the relationship by ceasing use of services or following account cancellation procedures. We may suspend or terminate services immediately and without notice for violation of these Terms, fraudulent activity, threats to platform security, or breach of other policies. Termination does not waive accrued obligations or limit our rights. Upon termination, your right to access services ceases immediately, though your obligations continue. We may delete account data 90 days after termination.</p>
+
+        <h2>9. Governing Law & Dispute Resolution</h2>
+        <p>These Terms are governed by applicable laws in the jurisdiction where FlexWork operates. You agree to submit to the exclusive jurisdiction of competent courts in that jurisdiction for any disputes. Before pursuing legal action, you agree to attempt good-faith negotiation and, if necessary, binding arbitration. Class action waivers apply; disputes must be pursued individually. These Terms, along with our Privacy Policy and other policies, constitute the entire agreement between you and FlexWork regarding platform use and supersede all prior agreements.</p>
+
+        <p style="margin-top: 32px; font-size: 0.95rem;"><strong>Questions about these Terms?</strong> Contact our legal team via our <a href="contact-uss.html" style="color: var(--primary); text-decoration: none;">Contact page</a>. We're committed to transparency and available to discuss your concerns.</p>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about-uss.html">About</a>
+            <a href="contact-uss.html">Contact</a>
+            <a href="careers.html">Careers</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="faq.html">FAQ</a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 FlexWork. All rights reserved. | Empowering remote professionals worldwide.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.hasAttribute('data-theme');
+            if (isDark) {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+            }
+        });
+
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navbarMenu = document.querySelector('.navbar-menu');
+
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', () => {
+                const isOpen = navbarMenu.classList.toggle('open');
+                hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                hamburgerBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navbarMenu.classList.remove('open');
+                    hamburgerBtn.setAttribute('aria-expanded', 'false');
+                    hamburgerBtn.setAttribute('aria-label', 'Open menu');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

@@ -44,7 +44,7 @@
         .blob-2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(255, 107, 53, 0.15), transparent); bottom: -150px; left: -100px; animation: float 22s ease-in-out infinite reverse; }
         body[data-theme="dark"] .blob-1 { background: radial-gradient(circle, rgba(92, 187, 246, 0.2), transparent); }
         body[data-theme="dark"] .blob-2 { background: radial-gradient(circle, rgba(255, 138, 91, 0.12), transparent); }
-        .hero-content { position: relative; z-index: 2; text-align: center; max-width: 800px; animation: fadeInUp 0.8s ease-out; }
+        .hero-content { position: relative; z-index: 2; text-align: center; max-width: 800px; margin: 0 auto; animation: fadeInUp 0.8s ease-out; }
         .hero-badge { display: inline-flex; align-items: center; gap: 10px; padding: 12px 28px; background: rgba(74, 158, 204, 0.1); border: 2px solid var(--primary); border-radius: 50px; font-size: 0.9rem; font-weight: 700; color: var(--primary); margin-bottom: 20px; animation: slideInDown 0.6s ease-out 0.1s backwards; }
         body[data-theme="dark"] .hero-badge { background: rgba(92, 187, 246, 0.15); border-color: #5cbaf6; color: #5cbaf6; }
         .hero-title { font-size: 4rem; font-weight: 900; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 20px; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: slideInDown 0.7s ease-out 0.2s backwards; }
@@ -78,26 +78,43 @@
         .footer-links a { text-decoration: none; color: var(--primary); font-weight: 700; transition: color 0.3s ease; }
         .footer-links a:hover { color: var(--accent); }
         .footer-bottom { color: var(--text-secondary); font-size: 0.9rem; }
-        @media (max-width: 768px) { .navbar-container { padding: 0 20px; } .navbar-menu { display: none; } .hamburger { display: flex; } .hero-premium { padding: 60px 24px; min-height: auto; } .hero-title { font-size: 2.8rem; } .content-section { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; } .resources-grid { grid-template-columns: 1fr; } .section-title { font-size: 2rem; } }
+        @media (max-width: 768px) { .navbar-container { padding: 0 20px; } .navbar-menu { display: none; } .navbar-menu.open { display: flex; flex-direction: column; position: fixed; top: 70px; left: 0; right: 0; background: rgba(255, 255, 255, 0.98); padding: 16px 20px; gap: 12px; border-bottom: 1px solid var(--border-color); z-index: 99; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); } body[data-theme="dark"] .navbar-menu.open { background: rgba(26, 38, 66, 0.98); } .hamburger { display: flex; } .hero-premium { padding: 60px 24px; min-height: auto; } .hero-title { font-size: 2.8rem; } .content-section { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; } .resources-grid { grid-template-columns: 1fr; } .section-title { font-size: 2rem; } }
         @media (max-width: 480px) { .navbar-container { padding: 0 16px; height: 60px; } .hero-premium { padding: 40px 16px; } .hero-title { font-size: 2rem; } .hero-cta { flex-direction: column; } .hero-cta .btn { width: 100%; } .content-section { padding: 40px 16px; } .resources-grid { grid-template-columns: 1fr; } .section-title { font-size: 1.6rem; } footer { padding: 32px 16px; } }
     </style>
 </head>
 <body>
+        <!-- ===== NAVBAR ===== -->
     <header class="navbar">
         <div class="navbar-container">
-            <a href="index.html" class="navbar-logo"><div class="logo-icon">F</div><span>Flex<strong>Work</strong></span></a>
+            <a href="index.html" class="navbar-logo">
+                <div class="logo-icon">F</div>
+                <span>Flex<strong>Work</strong></span>
+            </a>
+            <div class="nav-actions" style="display:flex; align-items:center;">
+    <button
+        class="theme-toggle"
+        onclick="toggleTheme()"
+        aria-label="Toggle theme"
+        style="display:inline-flex; align-items:center; margin-right:6px;"
+    >
+        🌙
+    </button>
+
+
             <nav class="navbar-menu">
                 <a href="index.html" class="nav-link">Home</a>
-                <a href="about-uss.html" class="nav-link">About</a>
-                <a href="employers.html" class="nav-link">Employers</a>
-                <a href="contact-uss.html" class="nav-link">Contact</a>
-            </nav>
-            <div class="navbar-actions">
-                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+                <a href="about-us.html" class="nav-link">About</a>
+                <a href="contact-uss.html" class="nav-link active">Contact</a>
+                <a href="categories.html" class="nav-link">Jobs</a>
                 <a href="auth.html#login" class="btn btn-outline">Login</a>
-                <a href="contact-uss.html" class="btn btn-primary">Get Started</a>
-            </div>
-            <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+            </nav>
+
+
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </header>
 
@@ -251,15 +268,16 @@
 
         if (hamburgerBtn) {
             hamburgerBtn.addEventListener('click', () => {
-                navbarMenu.style.display = navbarMenu.style.display === 'flex' ? 'none' : 'flex';
-                hamburgerBtn.setAttribute('aria-expanded', 
-                    hamburgerBtn.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+                const isOpen = navbarMenu.classList.toggle('open');
+                hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                hamburgerBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
             });
 
             document.querySelectorAll('.nav-link').forEach(link => {
                 link.addEventListener('click', () => {
-                    navbarMenu.style.display = 'none';
+                    navbarMenu.classList.remove('open');
                     hamburgerBtn.setAttribute('aria-expanded', 'false');
+                    hamburgerBtn.setAttribute('aria-label', 'Open menu');
                 });
             });
         }
